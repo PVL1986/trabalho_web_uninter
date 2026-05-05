@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Paulo Victor da Luz</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">PV</div>
+            <ul>
+                <li><a href="#sobre" class="nav-link">Sobre Mim</a></li>
+                <li><a href="#formacao" class="nav-link">Formação</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+                <li><button id="theme-toggle" title="Alternar Tema">🌓</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre" class="section active">
+            <h1>Paulo Victor da Luz</h1>
+            <div class="card">
+                <p>Olá! Sou Analista Fiscal com vários anos de experiência, e agora também estudante de Ciência da Computação.</p>
+                <p><strong>Hobbies:</strong> Nas horas vagas, sou músico, toco guitarra em uma banda e estudo novas tecnologias.</p>
+            </div>
+        </section>
+
+        <section id="formacao" class="section">
+            <h2>Formação Acadêmica</h2>
+            <div class="card">
+                <ul>
+                    <li><strong>Curso:</strong> Processos Gerenciais - Faculdade Censupeg</li>
+                    <li><strong>Idiomas:</strong> Português (Nativo), Inglês (Básico)</li>
+                    <li><strong>Conhecimentos:</strong> Tributação, C, Java, Python.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="portfolio" class="section">
+            <h2>Meu Portfólio</h2>
+            <div class="card">
+                <h3>Em criação</h3>
+                <p>Sistema para igreja utilizando tecnologias web modernas.</p>
+            </div>
+        </section>
+
+        <section id="contato" class="section">
+            <h2>Contato</h2>
+            <div class="card">
+                <form id="contactForm">
+                    <input type="text" id="nome" placeholder="Nome completo" required>
+                    <input type="email" id="email" placeholder="E-mail válido" required>
+                    <textarea id="mensagem" placeholder="Sua mensagem..." required></textarea>
+                    <button type="submit">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Desenvolvido por Paulo Victor da Luz</p>
+    </footer>
+
+    <script>
+        // Seleciona todos os links do menu e todas as seções
+        const links = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+
+        // Função para trocar de aba
+        function switchTab(targetId) {
+            // 1. Esconde todas as seções removendo a classe 'active'
+            sections.forEach(s => {
+                s.classList.remove('active');
+                s.style.display = 'none'; // Garante que fiquem invisíveis
+            });
+
+            // 2. Mostra apenas a seção desejada
+            const activeSection = document.getElementById(targetId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+                activeSection.style.display = 'block'; // Torna visível
+            }
+            
+            window.scrollTo(0, 0); // Volta ao topo
+        }
+
+        // Adiciona o evento de clique em cada link do menu
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').substring(1);
+                switchTab(id);
+            });
+        });
+
+        // Garante que ao carregar a página, apenas a primeira aba apareça
+        window.onload = () => switchTab('sobre');
+
+        // Lógica do Tema Escuro
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+        });
+
+        // Validação do Formulário
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            if (nome && email.includes('@')) {
+                alert(`Obrigado, ${nome}! Mensagem enviada com sucesso.`);
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* 1. RESET E CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #333;
+    --header-bg: #004488; /* Azul Uninter */
+    --card-bg: #ffffff;
+    --accent-color: #ffcc00;
+}
+
+/* Configurações do corpo da página */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 2. MODO ESCURO (Requisito de interação JS) */
+body.dark-theme {
+    --bg-color: #1a1a1a;
+    --text-color: #f4f4f9;
+    --header-bg: #0d0d0d;
+    --card-bg: #2d2d2d;
+}
+
+/* 3. NAVEGAÇÃO E HEADER */
+header {
+    background-color: var(--header-bg);
+    color: white;
+    padding: 1rem 0;
+    position: fixed; /* Menu visível em todas as seções conforme requisito */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+#theme-toggle {
+    background: none;
+    border: 1px solid white;
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+/* 4. LÓGICA DE ABAS (CORREÇÃO DO SCROLL) */
+/* Esconde todas as seções por padrão */
+.section {
+    display: none; 
+    padding: 120px 20px 60px; /* Espaço para o header fixo */
+    max-width: 900px;
+    margin: auto;
+    min-height: 100vh; /* Ocupa a altura da tela */
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Mostra apenas a seção que o JavaScript marcar como active */
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. ESTILIZAÇÃO DE CONTEÚDO (CARDS) */
+h1, h2 {
+    margin-bottom: 20px;
+    color: var(--header-bg);
+}
+
+body.dark-theme h1, body.dark-theme h2 {
+    color: var(--accent-color);
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* 6. FORMULÁRIO (Requisito de Contato) */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea {
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+button[type="submit"] {
+    background-color: var(--header-bg);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: filter 0.3s;
+}
+
+button[type="submit"]:hover {
+    filter: brightness(1.2);
+}
+
+/* 7. RODAPÉ */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--header-bg);
+    color: white;
+    margin-top: auto;
+}
+
+/* 8. RESPONSIVIDADE (Para dispositivos móveis) */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+    nav ul {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    nav ul li {
+        margin: 5px 10px;
+    }
+}
